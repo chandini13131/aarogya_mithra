@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Emergency Hospital Finder</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(rgba(255,255,255,.88),
+rgba(255,255,255,.88)),
+url("hospital_bg.jpg");
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:18px;
+    font-weight:bold;
+    padding:8px 15px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+nav a:hover{
+    background:white;
+    color:#00838f;
+}
+
+.active{
+    background:white;
+    color:#00838f;
+}
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:#00838f;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    z-index:1000;
+}
+
+.hero{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:40px;
+
+padding:50px;
+
+flex-wrap:wrap;
+
+}
+
+.hero img{
+
+width:450px;
+
+border-radius:25px;
+
+box-shadow:0 0 25px gray;
+
+transition:.5s;
+
+}
+
+.hero img:hover{
+
+transform:scale(1.04);
+
+}
+
+.heroText{
+
+max-width:500px;
+
+}
+
+.heroText h1{
+
+font-size:42px;
+
+color:#023e8a;
+
+margin-bottom:20px;
+
+}
+
+.heroText p{
+
+font-size:20px;
+
+line-height:35px;
+
+color:#444;
+
+}
+
+.info{
+
+width:90%;
+
+margin:auto;
+
+margin-top:20px;
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:0 0 15px gray;
+
+}
+
+.info h2{
+
+text-align:center;
+
+color:#0077b6;
+
+margin-bottom:20px;
+
+}
+
+.info p{
+
+font-size:19px;
+
+text-align:justify;
+
+line-height:33px;
+
+}
+
+.features{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:25px;
+
+width:90%;
+
+margin:40px auto;
+
+}
+
+.card{
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 0 15px gray;
+
+transition:.4s;
+
+cursor:pointer;
+
+}
+
+.card:hover{
+
+transform:translateY(-12px);
+
+box-shadow:0 0 25px #0077b6;
+
+}
+
+.card h2{
+
+font-size:50px;
+
+margin-bottom:15px;
+
+}
+
+.card h3{
+
+color:#0077b6;
+
+margin-bottom:10px;
+
+}
+
+.card p{
+
+line-height:28px;
+
+color:#555;
+
+}
+
+.alert{
+
+width:90%;
+
+margin:auto;
+
+background:#fff3cd;
+
+border-left:10px solid red;
+
+padding:20px;
+
+border-radius:15px;
+
+font-size:20px;
+
+margin-bottom:40px;
+
+}
+
+.container{
+
+width:90%;
+
+margin:auto;
+
+display:flex;
+
+justify-content:center;
+
+}
+
+.box{
+
+width:500px;
+
+background:rgba(255,255,255,.92);
+
+padding:35px;
+
+border-radius:25px;
+
+box-shadow:0 0 25px gray;
+
+backdrop-filter:blur(10px);
+
+}
+
+.box h2{
+
+text-align:center;
+
+color:#0077b6;
+
+margin-bottom:20px;
+
+}
+
+input,select{
+
+width:100%;
+
+padding:15px;
+
+margin-top:15px;
+
+font-size:17px;
+
+border-radius:12px;
+
+border:1px solid #ccc;
+
+outline:none;
+
+}
+
+input:focus,select:focus{
+
+border:2px solid #00b4d8;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+margin-top:20px;
+
+font-size:18px;
+
+background:#0077b6;
+
+color:white;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+background:#023e8a;
+
+transform:scale(1.03);
+
+}
+
+#loading{
+
+display:none;
+
+text-align:center;
+
+margin-top:25px;
+
+font-size:22px;
+
+font-weight:bold;
+
+color:#0077b6;
+
+animation:blink 1s infinite;
+
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:.3;
+
+}
+
+}
+
+#result{
+
+margin-top:30px;
+
+}
+
+.footer{
+
+margin-top:60px;
+
+padding:25px;
+
+background:#023e8a;
+
+color:white;
+
+text-align:center;
+
+font-size:18px;
+
+}
+
+@media(max-width:900px){
+
+.hero{
+
+flex-direction:column;
+
+}
+
+.hero img{
+
+width:100%;
+
+}
+
+.heroText{
+
+text-align:center;
+
+}
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+    <header>
+
+    <div class="logo">❤️ Aarogya Mitra</div>
+
+    <nav>
+
+        <a href="index.html?skip=true">🏠 Home</a>
+
+        <a href="bmi.html">⚖️ BMI</a>
+
+        <a href="exercise.html">🏃 Exercise</a>
+
+        <a href="hospital.html" class="active">🏥 Hospitals</a>
+
+        <a href="emergency.html">🚨 Emergency</a>
+
+    </nav>
+
+</header>
+
+<div class="header">
+
+🚑 Smart Emergency Hospital Finder
+
+</div>
+
+<div class="hero">
+
+<img src="hospital_banner.jpg">
+
+<div class="heroText">
+
+<h1>Find Hospitals Instantly During Emergencies</h1>
+
+<p>
+
+This module helps users quickly locate nearby hospitals based on their location and health problem.
+
+It also provides emergency numbers, first aid tips and Google Maps navigation.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<h2>About This Module</h2>
+
+<p>
+
+The Smart Emergency Hospital Finder is designed to help people during medical emergencies.
+Users only need to enter their location and select their health problem.
+The system then provides nearby hospitals, useful first-aid guidance, emergency contact numbers and a direct Google Maps link.
+This saves valuable time during emergencies and helps people receive medical care quickly.
+
+</p>
+
+</div>
+
+<div class="features">
+
+<div class="card">
+
+<h2>🏥</h2>
+
+<h3>Nearby Hospitals</h3>
+
+<p>
+
+Quickly locate hospitals around your area.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🩺</h2>
+
+<h3>Health Problems</h3>
+
+<p>
+
+Select your illness to receive suitable first aid advice.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🚑</h2>
+
+<h3>Emergency Support</h3>
+
+<p>
+
+Provides ambulance and police emergency numbers.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🗺</h2>
+
+<h3>Google Maps</h3>
+
+<p>
+
+Open nearby hospitals directly in Google Maps.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="alert">
+
+<b>⚠ Emergency Notice</b><br><br>
+
+If the patient's condition is serious,
+call <b>108</b> immediately and seek medical attention without delay.
+
+</div>
+
+<div class="container">
+
+<div class="box">
+
+<h2>Hospital Search</h2>
+
+<input type="text" id="location"
+placeholder="📍 Enter Your Location">
+
+<select id="problem">
+
+<option value="">Select Health Problem</option>
+
+<option value="fever">🤒 Fever</option>
+
+<option value="injury">🦴 Injury</option>
+
+<option value="heart">❤️ Heart Problem</option>
+
+<option value="child">👶 Child Care</option>
+
+</select>
+
+<input type="text"
+id="otherProblem"
+placeholder="✍ Other Health Problem">
+
+<button onclick="findHospital()">
+
+🔍 Search Hospital
+
+</button>
+
+<div id="loading">
+
+Searching Nearby Hospitals...
+
+</div>
+
+<div id="result"></div>
+
+</div>
+
+</div>
+<footer class="footer">
+
+<h2>🏥 Aarogya Mithra</h2>
+
+<p>Your Digital Health Companion</p>
+
+<p>Stay Safe ❤️ Stay Healthy</p>
+
+</footer>
+
+<script>
+
+function findHospital(){
+
+let location=document.getElementById("location").value.trim();
+
+let problem=document.getElementById("problem").value;
+
+let otherProblem=document.getElementById("otherProblem").value.trim();
+
+if(location==""){
+
+alert("Please enter your location.");
+
+return;
+
+}
+
+if(problem==""){
+
+problem=otherProblem;
+
+}
+
+if(problem==""){
+
+alert("Please select or enter a health problem.");
+
+return;
+
+}
+
+let tip="";
+
+if(problem=="fever"){
+
+tip="💧 Drink plenty of water, take rest and consult a doctor if the fever continues.";
+
+}
+
+else if(problem=="injury"){
+
+tip="🩹 Avoid unnecessary movement, apply first aid if possible and visit the nearest hospital.";
+
+}
+
+else if(problem=="heart"){
+
+tip="❤️ Stay calm, call 108 immediately and seek emergency medical care.";
+
+}
+
+else if(problem=="child"){
+
+tip="👶 Keep the child hydrated and consult a pediatrician as soon as possible.";
+
+}
+
+else{
+
+tip="🏥 Please consult the nearest medical professional immediately.";
+
+}
+
+document.getElementById("loading").style.display="block";
+
+document.getElementById("result").innerHTML="";
+
+setTimeout(function(){
+
+document.getElementById("loading").style.display="none";
+
+let output=`
+
+<div style="background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 20px gray;
+margin-top:30px;
+animation:fade .6s;">
+
+<h2 style="color:#0077b6;text-align:center;">
+
+🏥 Hospitals Near ${location}
+
+</h2>
+
+<hr><br>
+
+<p style="font-size:18px;">
+
+<b>🩺 Health Problem :</b>
+
+${problem}
+
+</p>
+
+<br>
+
+<p style="font-size:18px;color:green;">
+
+<b>💡 First Aid Tip</b>
+
+<br><br>
+
+${tip}
+
+</p>
+
+<br>
+
+<div style="background:#e3f2fd;
+padding:15px;
+border-radius:15px;">
+
+<h3 style="color:red;">
+
+🚑 Emergency Numbers
+
+</h3>
+
+<p>
+
+🚑 Ambulance : <b>108</b>
+
+</p>
+
+<p>
+
+👮 Police : <b>100</b>
+
+</p>
+
+<p>
+
+🔥 Fire : <b>101</b>
+
+</p>
+
+<p>
+
+👩 Women Helpline : <b>181</b>
+
+</p>
+
+</div>
+
+<br>
+
+<center>
+
+<a href="https://www.google.com/maps/search/hospitals+near+${location}"
+
+target="_blank"
+
+style="background:green;
+color:white;
+padding:12px 25px;
+text-decoration:none;
+border-radius:10px;
+font-size:18px;">
+
+🗺 View Nearby Hospitals
+
+</a>
+
+</center>
+
+</div>
+
+`;
+
+document.getElementById("result").innerHTML=output;
+
+let speech=new SpeechSynthesisUtterance(
+
+"Nearby hospitals found successfully. Please check the emergency information."
+
+);
+
+speech.rate=1;
+
+speech.pitch=1;
+
+speech.volume=1;
+
+speechSynthesis.speak(speech);
+
+},1500);
+
+}
+
+</script>
+
+<style>
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+</style>
+
+</body>
+
+</html>

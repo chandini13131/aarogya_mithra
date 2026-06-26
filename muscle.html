@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Muscle Building</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(to right, #141e30, #243b55);
+    color: white;
+    padding: 20px;
+}
+
+h1{
+    text-align: center;
+    color: #00e5ff;
+}
+
+.top-info{
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+    line-height: 1.6;
+    font-size: 16px;
+    color: #ddd;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+/* BIG IMAGE */
+img{
+    width: 650px;
+    height: 450px;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0px 5px 25px rgba(0,0,0,0.6);
+}
+
+/* RIGHT SIDE */
+.info{
+    max-width: 450px;
+}
+
+h2{
+    color: #00e5ff;
+}
+
+ul{
+    line-height: 1.8;
+    color: #ddd;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    margin-top: 30px;
+    padding: 12px 20px;
+    font-size: 16px;
+    background: #00e5ff;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.back-btn:hover{
+    background: #00bcd4;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Muscle Building Exercises</h1>
+
+<div class="top-info">
+    Muscle building exercises help increase strength, improve posture, and develop strong muscles.
+    Regular training improves body power, endurance, and fitness level.
+    Click on the image to explore each exercise.
+</div>
+
+<div class="container">
+
+    <!-- IMAGE LEFT -->
+    <img id="img" src="pushups.jpg" onclick="nextImage()">
+
+    <!-- RIGHT BENEFITS -->
+    <div class="info">
+        <h2 id="title">Push Ups</h2>
+
+        <ul id="desc">
+            <li>Builds chest muscles</li>
+            <li>Strengthens triceps and shoulders</li>
+            <li>Improves upper body endurance</li>
+            <li>No equipment needed</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- BACK BUTTON -->
+<div style="text-align:center;">
+    <button class="back-btn" onclick="goBack()">
+        ⬅ Back to Exercise Page
+    </button>
+</div>
+
+<script>
+
+let data = [
+    {
+        img: "pushups.jpg",
+        name: "Push Ups",
+        desc: [
+            "Builds chest muscles",
+            "Strengthens triceps and shoulders",
+            "Improves upper body endurance",
+            "No equipment needed"
+        ]
+    },
+    {
+        img: "barbell_bench_press.jpg",
+        name: "Barbell Bench Press",
+        desc: [
+            "Best for chest growth",
+            "Increases upper body strength",
+            "Improves pushing power",
+            "Gym-based exercise"
+        ]
+    },
+    {
+        img: "pullups.jpg",
+        name: "Pull Ups",
+        desc: [
+            "Builds back and biceps",
+            "Improves grip strength",
+            "Increases body control",
+            "Very effective exercise"
+        ]
+    },
+    {
+        img: "dips.jpg",
+        name: "Dips",
+        desc: [
+            "Targets chest and triceps",
+            "Improves shoulder strength",
+            "Builds muscle definition",
+            "Upper body power"
+        ]
+    },
+    {
+        img: "dead_hang.jpg",
+        name: "Dead Hang",
+        desc: [
+            "Improves grip strength",
+            "Strengthens shoulders",
+            "Builds endurance",
+            "Spine relaxation"
+        ]
+    },
+    {
+        img: "flexed_arm_hang.jpg",
+        name: "Flexed Arm Hang",
+        desc: [
+            "Builds arm strength",
+            "Improves holding power",
+            "Strengthens biceps",
+            "Beginner friendly"
+        ]
+    },
+    {
+        img: "bridge.jpg",
+        name: "Bridge",
+        desc: [
+            "Strengthens back muscles",
+            "Improves flexibility",
+            "Supports spine health",
+            "Improves balance"
+        ]
+    },
+    {
+        img: "upright_row.jpg",
+        name: "Upright Row",
+        desc: [
+            "Builds shoulder muscles",
+            "Strengthens upper back",
+            "Improves posture",
+            "Pulling strength"
+        ]
+    }
+];
+
+let i = 0;
+
+function nextImage(){
+    i++;
+    if(i >= data.length){
+        i = 0;
+    }
+
+    document.getElementById("img").src = data[i].img;
+    document.getElementById("title").innerText = data[i].name;
+
+    let list = "";
+    data[i].desc.forEach(item=>{
+        list += "<li>" + item + "</li>";
+    });
+
+    document.getElementById("desc").innerHTML = list;
+}
+
+function goBack(){
+    window.location.href = "exercise.html";
+}
+
+</script>
+
+</body>
+</html>

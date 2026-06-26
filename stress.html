@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stress Relief Exercises</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),
+url("stress_bg.jpg");
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+overflow-x:hidden;
+padding:30px;
+
+}
+
+body::before{
+
+content:"";
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+backdrop-filter:blur(4px);
+z-index:-1;
+
+}
+
+h1{
+
+text-align:center;
+font-size:48px;
+color:#4b2e83;
+margin-bottom:10px;
+text-shadow:2px 2px 15px white;
+
+}
+
+.subtitle{
+
+text-align:center;
+font-size:20px;
+max-width:900px;
+margin:auto;
+line-height:1.8;
+color:#222;
+
+}
+
+.main{
+
+margin-top:35px;
+
+display:flex;
+justify-content:center;
+align-items:flex-start;
+
+gap:35px;
+
+flex-wrap:wrap;
+
+}
+
+.left{
+
+width:700px;
+
+}
+
+.image-box{
+
+background:rgba(255,255,255,.35);
+
+padding:15px;
+
+border-radius:25px;
+
+backdrop-filter:blur(12px);
+
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+}
+
+.counter{
+
+position:absolute;
+
+background:#7b1fa2;
+
+color:white;
+
+padding:8px 18px;
+
+border-radius:30px;
+
+font-size:22px;
+
+margin:20px;
+
+font-weight:bold;
+
+}
+
+.image-box{
+
+position:relative;
+
+}
+
+#poseImage{
+    width:100%;
+    height:480px;
+}
+
+#poseImage:hover{
+
+transform:scale(1.02);
+
+}
+
+.poseName{
+
+margin-top:15px;
+
+background:white;
+
+width:320px;
+
+padding:12px;
+
+border-radius:40px;
+
+font-size:28px;
+
+text-align:center;
+
+margin-left:auto;
+margin-right:auto;
+
+color:#5e35b1;
+
+font-weight:bold;
+
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.right{
+
+width:430px;
+
+
+}
+
+.card{
+
+background:rgba(255,255,255,.45);
+
+backdrop-filter:blur(12px);
+
+padding:25px;
+
+border-radius:25px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+}
+
+.card h2{
+
+color:#6a1b9a;
+
+margin-bottom:15px;
+
+}
+
+.card ul{
+
+padding-left:20px;
+
+line-height:2;
+
+font-size:17px;
+
+}
+
+.tip{
+
+margin-top:20px;
+
+background:#ede7f6;
+
+padding:15px;
+
+border-radius:15px;
+
+font-size:17px;
+
+color:#4a148c;
+
+font-weight:500;
+
+}
+
+.about{
+
+margin-top:30px;
+
+background:rgba(255,255,255,.45);
+
+padding:25px;
+
+border-radius:25px;
+
+backdrop-filter:blur(12px);
+
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+}
+
+.about h2{
+
+color:#6a1b9a;
+
+margin-bottom:15px;
+
+}
+
+.about p{
+
+font-size:18px;
+
+line-height:1.8;
+
+}
+
+.back{
+
+display:block;
+
+margin:35px auto;
+
+padding:15px 35px;
+
+border:none;
+
+border-radius:40px;
+
+font-size:20px;
+
+background:linear-gradient(45deg,#6a1b9a,#3949ab);
+
+color:white;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+.back:hover{
+
+transform:scale(1.08);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Stress Relief Exercises</h1>
+
+<p class="subtitle">
+
+Relax your mind, refresh your body and bring calmness into your life.
+Click on the image to explore the next stress relief exercise.
+
+</p>
+
+<div class="main">
+
+<div class="left">
+
+<div class="image-box">
+
+<div class="counter" id="counter">
+
+1 / 7
+
+</div>
+
+<img id="poseImage"
+src="stress_deepbreathing.jpg"
+onclick="nextPose()">
+
+<div class="poseName"
+id="poseTitle">
+
+Deep Breathing
+
+</div>
+
+</div>
+
+<div class="about">
+
+<h2>🌸 About Stress Relief</h2>
+
+<p>
+
+Stress is part of everyday life, but simple relaxation exercises can refresh both the body and the mind.
+Practicing these exercises daily improves concentration, sleep quality, emotional balance, and overall happiness.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="card">
+
+<h2>Benefits of This Exercise</h2>
+
+<ul id="benefits">
+
+<li>Slows down heart rate</li>
+<li>Reduces stress and anxiety</li>
+<li>Calms the nervous system</li>
+<li>Improves oxygen flow</li>
+<li>Improves concentration</li>
+<li>Creates inner peace</li>
+
+</ul>
+
+<div class="tip" id="tip">
+
+💜 Tip: Inhale deeply through your nose and exhale slowly through your mouth.
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Daily Routine</h2>
+
+<ul>
+
+<li>Deep Breathing – 2 Minutes</li>
+
+<li>Child's Pose – 30 Seconds</li>
+
+<li>Cat-Cow Stretch – 10 Repetitions</li>
+
+<li>Neck Stretch – 20 Seconds</li>
+
+<li>Shoulder Stretch – 20 Seconds</li>
+
+<li>Meditation – 5 Minutes</li>
+
+<li>Savasana – 5 Minutes</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<button class="back" onclick="location.href='exercise.html'">
+
+⬅ Back to Exercise Page
+
+</button>
+<script>
+
+const exercises = [
+
+{
+title:"Deep Breathing",
+image:"stress_deepbreathing.jpg",
+benefits:[
+"Slows down your heart rate",
+"Reduces stress and anxiety",
+"Calms the nervous system",
+"Improves oxygen flow",
+"Increases mental focus",
+"Creates a feeling of peace"
+],
+tip:"💜 Tip: Inhale deeply through your nose for 4 seconds and exhale slowly through your mouth."
+},
+
+{
+title:"Child's Pose",
+image:"stress_childpose.jpg",
+benefits:[
+"Relaxes the entire body",
+"Stretches the back and hips",
+"Reduces fatigue",
+"Calms the brain",
+"Improves blood circulation",
+"Relieves muscle tension"
+],
+tip:"🌸 Tip: Relax your shoulders and breathe gently while resting in the pose."
+},
+
+{
+title:"Cat-Cow Stretch",
+image:"stress_catcow.jpg",
+benefits:[
+"Improves spinal flexibility",
+"Relieves back stiffness",
+"Improves posture",
+"Reduces neck tension",
+"Enhances body movement",
+"Refreshes the mind"
+],
+tip:"🐱 Tip: Move slowly with your breathing for maximum relaxation."
+},
+
+{
+title:"Neck Stretch",
+image:"stress_neckstretch.jpg",
+benefits:[
+"Relieves neck pain",
+"Reduces headaches",
+"Releases muscle tightness",
+"Improves neck flexibility",
+"Reduces stress",
+"Improves posture"
+],
+tip:"😊 Tip: Stretch gently without forcing your neck."
+},
+
+{
+title:"Shoulder Stretch",
+image:"stress_shoulderstretch.jpg",
+benefits:[
+"Relieves shoulder tension",
+"Improves flexibility",
+"Reduces stiffness",
+"Improves blood flow",
+"Relaxs upper body muscles",
+"Improves posture"
+],
+tip:"💪 Tip: Hold each stretch for 20 seconds while breathing slowly."
+},
+
+{
+title:"Meditation",
+image:"stress_meditation.jpg",
+benefits:[
+"Improves concentration",
+"Reduces anxiety",
+"Increases emotional balance",
+"Promotes mindfulness",
+"Improves sleep quality",
+"Creates inner happiness"
+],
+tip:"🧘 Tip: Close your eyes and focus only on your breathing."
+},
+
+{
+title:"Savasana",
+image:"stress_savasana.jpg",
+benefits:[
+"Provides complete body relaxation",
+"Lowers blood pressure",
+"Improves sleep",
+"Relieves mental fatigue",
+"Refreshes the nervous system",
+"Leaves the body feeling peaceful"
+],
+tip:"🌿 Tip: Lie still, relax every muscle, and enjoy complete silence."
+}
+
+];
+
+let current=0;
+
+function nextPose(){
+
+current++;
+
+if(current>=exercises.length){
+current=0;
+}
+
+document.getElementById("poseImage").src=exercises[current].image;
+document.getElementById("poseTitle").innerHTML=exercises[current].title;
+document.getElementById("counter").innerHTML=(current+1)+" / "+exercises.length;
+document.getElementById("tip").innerHTML=exercises[current].tip;
+
+let list="";
+
+for(let i=0;i<exercises[current].benefits.length;i++){
+
+list+="<li>"+exercises[current].benefits[i]+"</li>";
+
+}
+
+document.getElementById("benefits").innerHTML=list;
+
+}
+
+</script>
+
+</body>
+</html>

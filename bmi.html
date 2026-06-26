@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BMI Calculator</title>
+
+<style>
+    
+
+.home-btn:hover{
+    background:#006064;
+}
+body{
+    font-family:Arial,sans-serif;
+    background:url('bmi-bg.jpg');
+    background-size:cover;
+    background-position:top center;
+    text-align:center;
+    padding:120px 50px 50px;
+}
+
+.box{
+    background:rgba(255,255,255,0.9);
+    max-width:500px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    margin:10px;
+}
+
+button{
+    padding:12px 25px;
+    background:#00838f;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+/* NAVBAR */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:#00838f;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:18px;
+    font-weight:bold;
+    padding:8px 15px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+nav a:hover{
+    background:white;
+    color:#00838f;
+}
+
+.active{
+    background:white;
+    color:#00838f;
+}
+</style>
+</head>
+
+<body>
+    <header>
+
+    <div class="logo">❤️ Aarogya Mitra</div>
+
+    <nav>
+
+        <a href="index.html?skip=true">🏠 Home</a>
+
+        <a href="bmi.html" class="active">⚖️ BMI</a>
+
+        <a href="exercise.html">🏃 Exercise</a>
+
+        <a href="hospital.html">🏥 Hospitals</a>
+
+        <a href="emergency.html">🚨 Emergency</a>
+
+    </nav>
+
+</header>
+
+<div class="box">
+
+<h1>⚖️ BMI Calculator</h1>
+
+<p>
+BMI (Body Mass Index) helps determine whether your weight
+is healthy for your height.
+</p>
+
+<input type="number" id="feet" placeholder="Height (Feet)">
+
+<input type="number" id="inches" placeholder="Height (Inches)">
+
+<input type="number" id="weight" placeholder="Weight (kg)">
+
+<br><br>
+
+<button onclick="showResult()">View Result</button>
+
+</div>
+
+<script>
+
+function showResult(){
+
+let feet=document.getElementById("feet").value;
+let inches=document.getElementById("inches").value;
+let weight=document.getElementById("weight").value;
+
+localStorage.setItem("feet",feet);
+localStorage.setItem("inches",inches);
+localStorage.setItem("weight",weight);
+
+window.open("bmi-result.html","_blank");
+
+}
+
+</script>
+
+</body>
+</html>

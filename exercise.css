@@ -1,0 +1,214 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4fff8;
+    padding-top:90px;
+}
+
+/* ================= NAVBAR ================= */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:#00838f;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    z-index:1000;
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+
+.logo{
+    color:#fff;
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:18px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#ffeb3b;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    text-align:center;
+    padding:70px 10%;
+    background:linear-gradient(135deg,#0d8f55,#25c481);
+    color:white;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hero h2{
+    font-size:30px;
+    margin-bottom:25px;
+    font-weight:400;
+}
+
+.hero p{
+    max-width:900px;
+    margin:auto;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* ================= GOALS ================= */
+
+.goals{
+    padding:70px 8%;
+}
+
+.goals h2{
+    text-align:center;
+    color:#0d8f55;
+    font-size:40px;
+    margin-bottom:50px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    text-decoration:none;
+    color:black;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.content{
+    padding:25px;
+    text-align:center;
+}
+
+.content i{
+    font-size:45px;
+    color:#0d8f55;
+    margin-bottom:15px;
+}
+
+.content h3{
+    font-size:28px;
+    color:#0d8f55;
+    margin-bottom:15px;
+}
+
+.content p{
+    color:#555;
+    font-size:17px;
+    line-height:1.7;
+}
+
+/* ================= QUOTE ================= */
+
+.quote{
+    margin:60px 8%;
+    background:white;
+    padding:45px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.quote h2{
+    color:#0d8f55;
+    font-size:34px;
+    margin-bottom:20px;
+}
+
+.quote p{
+    color:#555;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    padding:15px;
+}
+
+.logo{
+    margin-bottom:10px;
+}
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+nav a{
+    margin:8px;
+    font-size:16px;
+}
+
+.hero h1{
+    font-size:38px;
+}
+
+.hero h2{
+    font-size:22px;
+}
+
+.hero p{
+    font-size:16px;
+}
+
+.goals h2{
+    font-size:32px;
+}
+
+.quote{
+    margin:30px 15px;
+    padding:30px;
+}
+
+.quote h2{
+    font-size:28px;
+}
+
+.quote p{
+    font-size:16px;
+}
+
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weight Loss</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+
+    background:
+    linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)),
+    url("weightloss_bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color:#222;
+}
+
+h1{
+    color:#0b5d1e;
+    font-size:45px;
+    text-shadow:2px 2px 8px white;
+}
+
+p{
+    font-size:18px;
+    max-width:900px;
+    margin:15px auto;
+    line-height:1.8;
+    background:rgba(255,255,255,.45);
+    padding:18px;
+    border-radius:15px;
+    backdrop-filter:blur(8px);
+}
+
+img{
+    width:70%;
+    max-width:700px;
+    height:400px;
+    object-fit:contain;
+    background:white;
+    margin-top:20px;
+    border-radius:18px;
+    cursor:pointer;
+    border:5px solid white;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+    transition:.3s;
+}
+
+img:hover{
+    transform:scale(1.03);
+}
+
+h2{
+    color: #1b5e20;
+    margin-top: 10px;
+}
+
+.back-btn{
+    margin-top: 20px;
+    padding: 10px 18px;
+    font-size: 16px;
+    background: #1b5e20;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.back-btn:hover{
+    background: #145a16;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Weight Loss Exercises</h1>
+
+<p>
+Weight loss happens when you burn more calories than you consume.
+It improves fitness, reduces fat, and keeps your body healthy.
+Exercises like running, cycling, walking, jumping and skipping help in fat loss.
+</p>
+
+<p>Click on the image to see different exercises.</p>
+
+<img id="img" src="running.jpg" onclick="nextImage()">
+
+<h2 id="title">Running</h2>
+
+<button class="back-btn" onclick="goBack()">
+⬅ Back to Exercise Page
+</button>
+
+<script>
+
+let data = [
+    { img: "running.jpg", name: "Running" },
+    { img: "cycling.jpg", name: "Cycling" },
+    { img: "brisk_walking.jpg", name: "Brisk Walking" },
+    { img: "jumping_jacks.jpg", name: "Jumping Jacks" },
+    { img: "lunges.jpg", name: "Lunges" },
+    { img: "squats.jpg", name: "Squats" },
+    { img: "jump_rope.jpg", name: "Jump Rope" },
+    { img: "crunches.jpg", name: "Crunches" }
+];
+
+let i = 0;
+
+function nextImage(){
+    i++;
+    if(i >= data.length){
+        i = 0;
+    }
+
+    document.getElementById("img").src = data[i].img;
+    document.getElementById("title").innerText = data[i].name;
+}
+
+function goBack(){
+    window.location.href = "exercise.html";
+}
+
+</script>
+
+</body>
+</html>

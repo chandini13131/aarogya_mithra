@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BMI Result</title>
+
+<style>
+    .tips{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+    margin-top:30px;
+}
+
+.tip-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.tip-card:hover{
+    transform:translateY(-5px);
+}
+
+.tip-card h3{
+    color:#00838f;
+    margin-bottom:10px;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f9fc;
+    padding:30px;
+    text-align:center;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    color:#00838f;
+}
+
+.images{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.images img{
+    width:300px;
+    border-radius:15px;
+}
+
+.tips{
+    text-align:left;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+button{
+    padding:12px 25px;
+    background:#00838f;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="result"></h1>
+
+<div class="images" id="images"></div>
+
+<div class="tips" id="tips"></div>
+
+<button onclick="window.location.href='bmi.html'">
+⬅ Back to BMI Calculator
+</button>
+
+</div>
+
+<script>
+
+let feet=parseFloat(localStorage.getItem("feet"));
+let inches=parseFloat(localStorage.getItem("inches"));
+let weight=parseFloat(localStorage.getItem("weight"));
+
+let totalInches=(feet*12)+inches;
+
+let heightMeters=totalInches*0.0254;
+
+let bmi=weight/(heightMeters*heightMeters);
+
+let result="";
+let image1="";
+let image2="";
+let tips="";
+
+if(bmi<18.5){
+
+result="Underweight ⚠️";
+
+image1="underweight.jpg";
+image2="underweight2.jpg";
+
+tips = `
+<div class="tips">
+
+<div class="tip-card">
+<h3>🥛 Healthy Weight Gain</h3>
+<p>Drink milk, smoothies, and fresh juices daily.</p>
+</div>
+
+<div class="tip-card">
+<h3>🍳 Protein Power</h3>
+<p>Eat eggs, fish, chicken, paneer, and legumes.</p>
+</div>
+
+<div class="tip-card">
+<h3>🥜 Smart Snacks</h3>
+<p>Include nuts, dry fruits, and peanut butter.</p>
+</div>
+
+<div class="tip-card">
+<h3>🍚 More Meals</h3>
+<p>Eat 5–6 small meals instead of skipping meals.</p>
+</div>
+
+<div class="tip-card">
+<h3>💪 Build Muscle</h3>
+<p>Do light strength training and stretching.</p>
+</div>
+
+<div class="tip-card">
+<h3>😴 Rest Well</h3>
+<p>Sleep 7–8 hours every day for healthy growth.</p>
+</div>
+
+</div>
+`;
+}
+else if(bmi<25){
+
+result="Normal Weight ✅";
+
+image1="normal.jpg";
+image2="normal2.jpg";
+
+tips = `
+<div class="tips">
+
+<div class="tip-card">
+<h3>🥗 Balanced Diet</h3>
+<p>Continue eating fruits, vegetables, and proteins.</p>
+</div>
+
+<div class="tip-card">
+<h3>💧 Stay Hydrated</h3>
+<p>Drink enough water throughout the day.</p>
+</div>
+
+<div class="tip-card">
+<h3>🏃 Daily Exercise</h3>
+<p>Stay active with walking, jogging, or sports.</p>
+</div>
+
+<div class="tip-card">
+<h3>😴 Good Sleep</h3>
+<p>Maintain a regular sleep schedule.</p>
+</div>
+
+<div class="tip-card">
+<h3>🧘 Mental Wellness</h3>
+<p>Practice yoga, meditation, or relaxation.</p>
+</div>
+
+<div class="tip-card">
+<h3>❤️ Keep It Up</h3>
+<p>Your BMI is healthy. Continue your lifestyle.</p>
+</div>
+
+</div>
+`;
+
+}
+else{
+
+result="Overweight ⚠️";
+
+image1="overweight.jpg";
+image2="overweight2.jpg";
+
+tips = `
+<div class="tips">
+
+<div class="tip-card">
+<h3>🚶 Walk Daily</h3>
+<p>Walk at least 30 minutes every day.</p>
+</div>
+
+<div class="tip-card">
+<h3>🥗 Healthy Eating</h3>
+<p>Eat more fruits and vegetables.</p>
+</div>
+
+<div class="tip-card">
+<h3>🚫 Avoid Junk Food</h3>
+<p>Reduce fast food, chips, and sugary snacks.</p>
+</div>
+
+<div class="tip-card">
+<h3>💧 Drink Water</h3>
+<p>Replace soft drinks with water.</p>
+</div>
+
+<div class="tip-card">
+<h3>🏃 Stay Active</h3>
+<p>Exercise regularly to burn extra calories.</p>
+</div>
+
+<div class="tip-card">
+<h3>🎯 Small Steps Matter</h3>
+<p>Healthy habits every day bring lasting results.</p>
+</div>
+
+</div>
+`;
+
+}
+
+document.getElementById("result").innerHTML=
+"Your BMI: "+bmi.toFixed(2)+"<br>"+result;
+
+document.getElementById("images").innerHTML=
+'<img src="'+image1+'"><img src="'+image2+'">';
+
+document.getElementById("tips").innerHTML=tips;
+
+</script>
+
+</body>
+</html>

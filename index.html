@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarogya Mitra</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* INTRO VIDEO */
+
+#splash{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:black;
+    z-index:9999;
+}
+
+#splash video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* MAIN CONTENT */
+
+#main-content{
+    display:none;
+}
+/* NAVBAR */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:#00838f;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    z-index:10000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:30px;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ffeb3b;
+}
+
+/* HERO SECTION */
+
+/* HERO SECTION */
+
+.hero{
+    background:
+    linear-gradient(rgba(0,0,0,0.6),
+    rgba(0,0,0,0.6)),
+    url('health4.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    text-align:center;
+    padding:180px 20px 120px;
+    color:white;
+}
+
+.hero h1{
+    font-size:70px;
+    color:white;
+    margin-bottom:20px;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.hero p{
+    max-width:900px;
+    margin:auto;
+    line-height:1.8;
+    font-size:20px;
+    color:white;
+    text-shadow:1px 1px 5px rgba(0,0,0,0.5);
+}
+/* GALLERY */
+
+.gallery{
+    padding:60px 10%;
+}
+
+.gallery h2{
+    text-align:center;
+    color:#00838f;
+    margin-bottom:30px;
+}
+
+.image-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.image-container img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* BUTTONS */
+
+.services{
+    padding:70px 10%;
+    text-align:center;
+    background:#f5f9fc;
+}
+
+.services h2{
+    color:#00838f;
+    margin-bottom:40px;
+}
+
+.btn-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.btn{
+    text-decoration:none;
+    color:white;
+    background:#00838f;
+    padding:15px 28px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#006064;
+}
+
+/* FEATURES */
+
+.features{
+    padding:70px 10%;
+}
+
+.features h2{
+    text-align:center;
+    margin-bottom:40px;
+    color:#00838f;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.card h3{
+    color:#00838f;
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#00838f;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- INTRO VIDEO -->
+<div id="splash">
+    <video id="introVideo" autoplay muted playsinline>
+    <source src="doctor.mp4" type="video/mp4">
+</video>
+        
+</div>
+
+<!-- MAIN WEBSITE -->
+
+
+<!-- MAIN WEBSITE -->
+
+<div id="main-content">
+    <header>
+
+    <div class="logo">❤️ Aarogya Mitra</div>
+
+    <nav>
+        <a href="bmi.html">⚖️ BMI</a>
+        <a href="exercise.html">🏃 Exercise</a>
+        <a href="hospital.html">🏥 Hospitals</a>
+        <a href="emergency.html">🚨 Emergency</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+<h1>❤️ Aarogya Mitra</h1>
+
+<p>
+    Aarogya Mitra is a digital healthcare platform developed to improve
+    health awareness and accessibility. Our platform helps users calculate
+    BMI, explore exercise recommendations, locate nearby hospitals, and
+    access emergency assistance quickly and easily. The mission of
+    Aarogya Mitra is to empower individuals to make informed healthcare
+    decisions and promote a healthier lifestyle.
+</p>
+
+</section>
+
+<section class="gallery">
+
+<h2>Health & Wellness</h2>
+
+<div class="image-container">
+
+    <img src="health1.jpg" alt="">
+    <img src="health2.jpg" alt="">
+    <img src="health3.jpg" alt="">
+
+</div>
+
+</section>
+
+<section class="services">
+
+<h2>Our Services</h2>
+
+<div class="btn-container">
+
+    <a href="bmi.html" class="btn">⚖️ BMI Calculator</a>
+
+    <a href="exercise.html" class="btn">🏃 Exercise Guide</a>
+
+    <a href="hospital.html" class="btn">🏥 Nearby Hospitals</a>
+
+    <a href="emergency.html" class="btn">🚨 Emergency Help</a>
+
+</div>
+
+
+</section>
+
+<section class="features">
+
+<h2>Why Choose Aarogya Mitra?</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Health Monitoring</h3>
+        <p>Track your health through BMI analysis and wellness tools.</p>
+    </div>
+
+    <div class="card">
+        <h3>Fitness Guidance</h3>
+        <p>Get exercise suggestions to maintain a healthy lifestyle.</p>
+    </div>
+
+    <div class="card">
+        <h3>Hospital Access</h3>
+        <p>Quickly find nearby healthcare facilities and hospitals.</p>
+    </div>
+
+    <div class="card">
+        <h3>Emergency Support</h3>
+        <p>Access emergency information whenever you need it.</p>
+    </div>
+
+</div>
+
+
+</section>
+
+<footer>
+    <p>© 2026 Aarogya Mitra | Your Digital Health Companion</p>
+</footer>
+
+</div>
+
+<script>
+
+const splash = document.getElementById("splash");
+const main = document.getElementById("main-content");
+const video = document.getElementById("introVideo");
+
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("skip") === "true") {
+
+    splash.style.display = "none";
+    main.style.display = "block";
+
+} else {
+
+    video.play().catch(() => {});
+
+    video.onended = function () {
+        splash.style.display = "none";
+        main.style.display = "block";
+    };
+
+    setTimeout(function () {
+        splash.style.display = "none";
+        main.style.display = "block";
+    }, 5000);
+
+}
+
+</script>
+
+</body>
+</html>
